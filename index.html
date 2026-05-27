@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoDirect — AI Creative Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --accent: #c8ff00;
+    --accent-dim: #9ec800;
+    --mid: #1a1a1a;
+    --surface: #141414;
+    --border: #2a2a2a;
+    --muted: #666;
+    --text-main: #e8e4df;
+    --text-sub: #888;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--text-main);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* HEADER */
+  header {
+    padding: 52px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .hero-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(38px, 7vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-sub);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SERVICES GRID */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .service-card {
+    background: var(--surface);
+    padding: 36px 12px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .service-card:hover { background: #1c1c1c; }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .service-card:hover::after { opacity: 1; }
+
+  .service-card.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .service-icon {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(200,255,0,0.08);
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 3px;
+    margin-bottom: 18px;
+  }
+
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 22px;
+  }
+
+  .deliverables {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .deliverables li {
+    font-size: 13px;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .deliverables li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .price-tag {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .price-from {
+    font-size: 12px;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .price-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .price-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* PRICING TIERS */
+  .pricing-section {
+    margin-top: 64px;
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .tier-card {
+    background: var(--surface);
+    padding: 36px 28px;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .tier-card:hover { background: #1c1c1c; }
+
+  .tier-card.featured {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  .tier-card.featured:hover { background: #d4ff1a; }
+
+  .tier-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+  }
+
+  .tier-card.featured .tier-name { color: #2a3800; }
+
+  .tier-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .tier-card.featured .tier-price { color: var(--black); }
+
+  .tier-period {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .tier-card.featured .tier-period { color: #3d5000; }
+
+  .tier-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .tier-features li {
+    font-size: 13px;
+    color: #aaa;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    line-height: 1.4;
+  }
+
+  .tier-card.featured .tier-features li { color: #1e3000; }
+
+  .tier-features li::before {
+    content: '✓';
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 12px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .tier-card.featured .tier-features li::before { color: #3a6000; }
+
+  .tier-badge {
+    position: absolute;
+    top: -1px;
+    right: 24px;
+    background: var(--black);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+  }
+
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .cta-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .tier-card.featured .cta-btn {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--accent);
+  }
+
+  .tier-card.featured .cta-btn:hover {
+    background: #111;
+  }
+
+  /* FOOTER NOTE */
+  .footer-note {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .footer-note p {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .footer-note strong {
+    color: var(--text-main);
+    font-weight: 500;
+  }
+
+  .dm-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--accent);
+    padding: 8px 20px;
+    white-space: nowrap;
+  }
+
+  /* SERVICE IMAGE PREVIEW */
+  .service-preview {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    background: #1e1e1e;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .service-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover .service-preview img {
+    transform: scale(1.03);
+  }
+
+
+  @media (max-width: 620px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .tiers-grid { grid-template-columns: 1fr; }
+    .service-card.full-width { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="logo">NeoDirect</div>
+    <h1 class="hero-headline">Elevate <br><em>THE Brand, </em>Choose Your Creative. <br></h1>
+    <p class="hero-sub">TV ads, product visuals, and brand commercials — built with AI, directed with intention.</p>
+  </header>
+
+  <!-- SERVICES -->
+  <div class="section-label">Services</div>
+
+  <div class="services-grid">
+      <div class="service-card">
+      <span class="service-icon">Social Media Ad</span>
+    
+      <h2 class="service-title">Social Media Ads</h2>
+        <div class="service-preview">
+        <img src="socialimg.jpeg" alt="Social Media Ad Preview">
+        </div> 
+      <p class="service-desc">Scroll-stopping video and static ads for Instagram, TikTok, Facebook and YouTube — optimised for each platform's format and audience.</p>
+      <ul class="deliverables">
+        <li>UGC or Video ads</li>
+        <li>Reels / Stories / Feed formats</li>
+        <li>On-screen text & captions</li>
+        <li>Platform-optimised exports</li>
+        <li>Delivered in 7-10 days</li>
+        <li>2 revision rounds</li>
+      </ul>
+      <div class="price-tag">
+        <span class="price-from">From</span>
+        <span class="price-value">$250</span>
+        <span class="price-note">/ project</span>
+      </div>
+    </div> 
+
+
+    <div class="service-card">
+      <span class="service-icon">TV Ad</span>
+      
+      <h2 class="service-title">TV & Streaming Ads</h2>
+      <div class="service-preview">
+        <img src="tvimg.jpeg" alt="TV Ad Preview">
+      </div>
+      <p class="service-desc">High-impact AI-driven video ads designed for broadcast and streaming TV. Cinematic quality at a fraction of traditional production cost.</p>
+      <ul class="deliverables">
+        <li>15s, 30s or 60s video ad</li>
+        <li>Script & storyboard included</li>
+        <li>Audio & voiceover included</li>
+        <li>Broadcast-ready export (4K/Full HD) </li>
+        <li>Delivered in 10–14 days</li>
+        <li>2 revision rounds</li>
+      </ul>
+      <div class="price-tag">
+        <span class="price-from">From</span>
+        <span class="price-value">$400</span>
+        <span class="price-note">/ project</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">Brand Commercial</span>
+     
+      <h2 class="service-title">Brand Commercials</h2>
+       <div class="service-preview">
+        <img src="brandcomimg.jpeg" alt="Brand Commercial Preview">
+      </div>
+      <p class="service-desc">Narrative-driven brand or product films that communicate your identity, values, and story — optimised for digital, social, and out-of-home.</p>
+      <ul class="deliverables">
+        <li>Brand/Product story video (up to 90s)</li>
+        <li>Script & storyboard included</li>
+        <li>Audio & voiceover included</li>
+        <li>Multiple aspect ratio exports</li>
+        <li>Delivered in 10–16 days</li>
+        <li>2 revision rounds</li>
+      </ul>
+      <div class="price-tag">
+        <span class="price-from">From</span>
+        <span class="price-value">$550</span>
+        <span class="price-note">/ project</span> 
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">Product Visual</span>
+      
+      <h2 class="service-title">Product Visuals</h2>
+      <div class="service-preview">
+        <img src="productimg.jpeg" alt="Product Visual Preview">
+      </div>
+      <p class="service-desc">Studio-quality AI product photography and 3D-style renders — for e-commerce, ads, and packaging. No studio, no photographer, no delays.</p>
+      <ul class="deliverables">
+        <li>10 product render shots</li>
+        <li>On-brand custom backgrounds</li>
+        <li>High-res images up to 4K</li>
+        <li>Web, social, print & packaging ready</li>
+        <li>Delivered in 4-5 days</li>
+      </ul>
+      <div class="price-tag">
+        <span class="price-from">From</span>
+        <span class="price-value">$200</span>
+        <span class="price-note">/ project</span> 
+      </div>
+    </div>
+
+    
+
+  </div>
+ 
+
+  <!-- FOOTER NOTE -->
+  <div class="footer-note">
+    <p>All pricing is <strong>per project</strong>. Custom quotes available for larger campaigns.<br>
+    Final price depends on complexity, duration, and number of revisions.</p>
+    <a href="https://wa.me/94728944109" target="_blank" class="dm-badge">Let's Talk</a> 
+  </div>
+
+</div>
+</body>
+</html>
